@@ -1,3 +1,4 @@
++KeybdDriverInitialize
 +LayoutMgrActivateKeyboardLayout
 +LayoutMgrGetKeyboardLayout
 +LayoutMgrGetKeyboardLayoutList

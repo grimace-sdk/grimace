@@ -1,4 +1,0 @@
-+GetExifSoundFile
-+GetExifSoundFileLen
-+GetExifThumb
-+IsExifThumb

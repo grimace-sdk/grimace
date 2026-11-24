@@ -1,1 +1,2 @@
 +?ExtBacklightFun@@YAXEE@Z
++KeybdDriverInitialize

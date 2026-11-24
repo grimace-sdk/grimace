@@ -1,0 +1,7 @@
+arch: arm
+version: 3
+platform: hpc2000
+device: jornada720_hpc2000_9595_ja
+source: Jornada 720 HPC2000 9595 JA, Handheld PC 2000 ROM nk.bin in cerf-bundles/jornada720_hpc2000_9595_ja, read with CEM Porter's tools/compat-tables.mjs
+base: arm-ce3
+without: addrdll adoce30 adocedb30 adoceoledb30 arp atlce300 aygshell caldll ce_aud_file ce_faccess ce_flash_image ce_headers_dll ce_player_dll ce_prog_tree ce_streams_lib cefrtl ceft clacker codec_common compime conndll cpqdsk d_aud1 doclist ebookfx ebriched flashmgr inkobj inreplce irsir irsqrt jpeglib keybddr msdadc msdaer msls31 msnewmnu offnwmnu pimapi ppcutil predict shutil taskdll usb vbarcall vcomctl voicebar voicectl

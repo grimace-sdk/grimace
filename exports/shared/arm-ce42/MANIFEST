@@ -1,4 +1,4 @@
 arch: arm
 version: 4.2
 base: arm-ce41
-without: asform htmlview pp97util pp97viewer rtcimsp serial webview
+without: asform autoshape chartapi dcdjpeg dcdmz dcdpng dpnhupnp drawing dxmrtp ecdjpeg htmlview image mfdll picstream png pp97util pp97viewer rtcclient rtcimsp rtfrdr sa_usb_ser serial sho w97reader w97util webview wmvdmod xlsutil

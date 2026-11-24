@@ -1,0 +1,7 @@
+arch: arm
+version: 4.2
+platform: pocketpc
+device: medion_mdpna100
+source: Medion MDPNA 100, Windows Mobile 2003 ROM binfs-partition.bin in cerf-bundles/medion_mdpna100, read with CEM Porter's tools/compat-tables.mjs
+base: arm-ce42
+without: acmdwrap atlce400 autoras conshid console dxmasf hidparse icm iepeers imap4 kbdhid labledit lpcd lpcrt mailutil mfcce400 mouhid mp3dmod mqoa msdxm mshtml msmqd msmqrt mssoap1 mssoapr mstscax msxml3 ndispwr ne2000 olece400 pcl pcx500 pimprint pimres prnerr prnport prnprxy quartz shcore shdocvw smtp tnefex tnefu tnefutil uicom wbtprncpl wbtprnwiz wisc10 wmadmod wmsdmod zlib

@@ -1,4 +1,6 @@
 +ClosePropSheetDialog
++CloseUsernamePasswordDialog
++GetUsernamePasswordEx
 +RasEapGetIdentity
 -CreateScanDevice
 -LoadSecurityLib

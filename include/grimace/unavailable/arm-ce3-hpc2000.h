@@ -800,7 +800,6 @@ extern __typeof__(GetSidSubAuthorityCount) GetSidSubAuthorityCount __attribute__
 extern __typeof__(GetStartupInfoA) GetStartupInfoA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetStartupInfoW) GetStartupInfoW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetStdHandle) GetStdHandle __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(GetSystemDirectoryW) GetSystemDirectoryW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetSystemTimeAdjustment) GetSystemTimeAdjustment __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetTapeParameters) GetTapeParameters __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetTapePosition) GetTapePosition __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -811,7 +810,6 @@ extern __typeof__(GetTokenInformation) GetTokenInformation __attribute__((unavai
 extern __typeof__(GetUserNameW) GetUserNameW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetVersion) GetVersion __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetVolumeInformationW) GetVolumeInformationW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(GetWindowsDirectoryW) GetWindowsDirectoryW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetWriteWatch) GetWriteWatch __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GlobalAddAtomA) GlobalAddAtomA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GlobalAddAtomW) GlobalAddAtomW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1101,7 +1099,6 @@ extern __typeof__(CreateEllipticRgn) CreateEllipticRgn __attribute__((unavailabl
 extern __typeof__(CreateEllipticRgnIndirect) CreateEllipticRgnIndirect __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(CreateEnhMetaFileA) CreateEnhMetaFileA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(CreateFontA) CreateFontA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(CreateFontIndirectA) CreateFontIndirectA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(CreateFontW) CreateFontW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(CreateHatchBrush) CreateHatchBrush __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(CreateICA) CreateICA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1121,7 +1118,6 @@ extern __typeof__(DeviceCapabilitiesW) DeviceCapabilitiesW __attribute__((unavai
 extern __typeof__(DrawEscape) DrawEscape __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(EndPath) EndPath __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(EnumEnhMetaFile) EnumEnhMetaFile __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(EnumFontFamiliesA) EnumFontFamiliesA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(EnumFontFamiliesExA) EnumFontFamiliesExA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(EnumFontFamiliesExW) EnumFontFamiliesExW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(EnumFontsA) EnumFontsA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1181,7 +1177,6 @@ extern __typeof__(GetMetaFileBitsEx) GetMetaFileBitsEx __attribute__((unavailabl
 extern __typeof__(GetMetaFileW) GetMetaFileW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetMetaRgn) GetMetaRgn __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetMiterLimit) GetMiterLimit __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(GetObjectA) GetObjectA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetOutlineTextMetricsA) GetOutlineTextMetricsA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetOutlineTextMetricsW) GetOutlineTextMetricsW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetPath) GetPath __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1195,9 +1190,7 @@ extern __typeof__(GetSystemPaletteUse) GetSystemPaletteUse __attribute__((unavai
 extern __typeof__(GetTextCharacterExtra) GetTextCharacterExtra __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetTextCharset) GetTextCharset __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetTextCharsetInfo) GetTextCharsetInfo __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(GetTextExtentExPointA) GetTextExtentExPointA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetTextFaceA) GetTextFaceA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(GetTextMetricsA) GetTextMetricsA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetViewportExtEx) GetViewportExtEx __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetWinMetaFileBits) GetWinMetaFileBits __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetWorldTransform) GetWorldTransform __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1439,7 +1432,6 @@ extern __typeof__(UnlockServiceDatabase) UnlockServiceDatabase __attribute__((un
 #ifdef _WINUSER_H
 extern __typeof__(ActivateKeyboardLayout) ActivateKeyboardLayout __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(AnyPopup) AnyPopup __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(AppendMenuA) AppendMenuA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(ArrangeIconicWindows) ArrangeIconicWindows __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(AttachThreadInput) AttachThreadInput __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(BroadcastSystemMessageA) BroadcastSystemMessageA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1471,7 +1463,6 @@ extern __typeof__(CreateIconFromResource) CreateIconFromResource __attribute__((
 extern __typeof__(CreateIconFromResourceEx) CreateIconFromResourceEx __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(CreateMDIWindowA) CreateMDIWindowA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(CreateMDIWindowW) CreateMDIWindowW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(CreateWindowExA) CreateWindowExA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(CreateWindowStationA) CreateWindowStationA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(CreateWindowStationW) CreateWindowStationW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(DefDlgProcA) DefDlgProcA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1495,7 +1486,6 @@ extern __typeof__(DrawAnimatedRects) DrawAnimatedRects __attribute__((unavailabl
 extern __typeof__(DrawCaption) DrawCaption __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(DrawStateA) DrawStateA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(DrawStateW) DrawStateW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(DrawTextA) DrawTextA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(DrawTextExA) DrawTextExA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(DrawTextExW) DrawTextExW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(EnableScrollBar) EnableScrollBar __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1522,17 +1512,14 @@ extern __typeof__(FrameRgn) FrameRgn __attribute__((unavailable("not in Windows 
 extern __typeof__(GetAltTabInfoA) GetAltTabInfoA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetAltTabInfoW) GetAltTabInfoW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetAncestor) GetAncestor __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(GetClassInfoA) GetClassInfoA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetClassInfoExA) GetClassInfoExA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetClassInfoExW) GetClassInfoExW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetClassLongA) GetClassLongA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(GetClassNameA) GetClassNameA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetClassWord) GetClassWord __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetClipboardFormatNameA) GetClipboardFormatNameA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetClipboardViewer) GetClipboardViewer __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetComboBoxInfo) GetComboBoxInfo __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetCursorInfo) GetCursorInfo __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(GetDlgItemTextA) GetDlgItemTextA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetIconInfo) GetIconInfo __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetInputState) GetInputState __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetKBCodePage) GetKBCodePage __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1551,7 +1538,6 @@ extern __typeof__(GetMenuDefaultItem) GetMenuDefaultItem __attribute__((unavaila
 extern __typeof__(GetMenuInfo) GetMenuInfo __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetMenuItemCount) GetMenuItemCount __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetMenuItemID) GetMenuItemID __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(GetMenuItemInfoA) GetMenuItemInfoA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetMenuItemRect) GetMenuItemRect __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetMenuState) GetMenuState __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GetMenuStringA) GetMenuStringA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1581,7 +1567,6 @@ extern __typeof__(GetWindowWord) GetWindowWord __attribute__((unavailable("not i
 extern __typeof__(GrayStringA) GrayStringA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(GrayStringW) GrayStringW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(HiliteMenuItem) HiliteMenuItem __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(InsertMenuA) InsertMenuA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(InsertMenuItemA) InsertMenuItemA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(InsertMenuItemW) InsertMenuItemW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(InternalGetWindowText) InternalGetWindowText __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1599,14 +1584,10 @@ extern __typeof__(IsMenu) IsMenu __attribute__((unavailable("not in Windows CE 3
 extern __typeof__(IsWindowUnicode) IsWindowUnicode __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(IsZoomed) IsZoomed __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(LoadAcceleratorsA) LoadAcceleratorsA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(LoadBitmapA) LoadBitmapA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(LoadCursorFromFileA) LoadCursorFromFileA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(LoadCursorFromFileW) LoadCursorFromFileW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(LoadIconA) LoadIconA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(LoadImageA) LoadImageA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(LoadKeyboardLayoutA) LoadKeyboardLayoutA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(LoadKeyboardLayoutW) LoadKeyboardLayoutW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(LoadMenuA) LoadMenuA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(LoadMenuIndirectA) LoadMenuIndirectA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(LoadMenuIndirectW) LoadMenuIndirectW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(LookupIconIdFromDirectory) LookupIconIdFromDirectory __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1619,7 +1600,6 @@ extern __typeof__(MessageBoxExA) MessageBoxExA __attribute__((unavailable("not i
 extern __typeof__(MessageBoxExW) MessageBoxExW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(MessageBoxIndirectA) MessageBoxIndirectA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(ModifyMenuA) ModifyMenuA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(ModifyMenuW) ModifyMenuW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(OemKeyScan) OemKeyScan __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(OemToCharA) OemToCharA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(OemToCharBuffA) OemToCharBuffA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1636,7 +1616,6 @@ extern __typeof__(PostThreadMessageA) PostThreadMessageA __attribute__((unavaila
 extern __typeof__(RealChildWindowFromPoint) RealChildWindowFromPoint __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(RealGetWindowClassA) RealGetWindowClassA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(RealGetWindowClassW) RealGetWindowClassW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(RegisterClassA) RegisterClassA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(RegisterClassExA) RegisterClassExA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(RegisterClassExW) RegisterClassExW __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(RemovePropA) RemovePropA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1652,7 +1631,6 @@ extern __typeof__(SetClassLongA) SetClassLongA __attribute__((unavailable("not i
 extern __typeof__(SetClassWord) SetClassWord __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(SetClipboardViewer) SetClipboardViewer __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(SetDebugErrorLevel) SetDebugErrorLevel __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(SetDlgItemTextA) SetDlgItemTextA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(SetDoubleClickTime) SetDoubleClickTime __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(SetKeyboardState) SetKeyboardState __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(SetMenu) SetMenu __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
@@ -1694,7 +1672,6 @@ extern __typeof__(TranslateAcceleratorA) TranslateAcceleratorA __attribute__((un
 extern __typeof__(TranslateMDISysAccel) TranslateMDISysAccel __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(UnhookWindowsHook) UnhookWindowsHook __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(UnloadKeyboardLayout) UnloadKeyboardLayout __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
-extern __typeof__(UnregisterClassA) UnregisterClassA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(ValidateRgn) ValidateRgn __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(VkKeyScanA) VkKeyScanA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));
 extern __typeof__(VkKeyScanExA) VkKeyScanExA __attribute__((unavailable("not in Windows CE 3.0 or later on ARM")));

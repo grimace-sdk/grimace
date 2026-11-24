@@ -275,6 +275,9 @@
 #if GRIMACE_WCE == 300 && GRIMACE_ARM && defined(GRIMACE_DEVICE_JORNADA720)
 #include <grimace/unavailable/arm-ce3-jornada720.h>
 #endif
+#if GRIMACE_WCE == 300 && GRIMACE_ARM && defined(GRIMACE_DEVICE_JORNADA720_HPC2000_9595_JA)
+#include <grimace/unavailable/arm-ce3-jornada720_hpc2000_9595_ja.h>
+#endif
 #if GRIMACE_WCE == 200 && GRIMACE_X86 && defined(GRIMACE_DEVICE_JOYRIDE)
 #include <grimace/unavailable/x86-ce2-joyride.h>
 #endif

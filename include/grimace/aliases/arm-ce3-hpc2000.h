@@ -66,9 +66,23 @@ extern __typeof__(RasValidateEntryNameW) RasValidateEntryName;
 #undef RasValidateEntryNameW
 #define RasValidateEntryNameW RasValidateEntryName
 #endif
+#ifdef _WINBASE_H
+#undef GetSystemDirectory
+extern __typeof__(GetSystemDirectoryW) GetSystemDirectory;
+#undef GetSystemDirectoryW
+#define GetSystemDirectoryW GetSystemDirectory
+#undef GetWindowsDirectory
+extern __typeof__(GetWindowsDirectoryW) GetWindowsDirectory;
+#undef GetWindowsDirectoryW
+#define GetWindowsDirectoryW GetWindowsDirectory
+#endif
 #ifdef _WINUSER_H
 #undef CopyAcceleratorTable
 extern __typeof__(CopyAcceleratorTableW) CopyAcceleratorTable;
 #undef CopyAcceleratorTableW
 #define CopyAcceleratorTableW CopyAcceleratorTable
+#undef ModifyMenu
+extern __typeof__(ModifyMenuW) ModifyMenu;
+#undef ModifyMenuW
+#define ModifyMenuW ModifyMenu
 #endif

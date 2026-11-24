@@ -1,5 +1,3 @@
-+CloseUsernamePasswordDialog
-+GetUsernamePasswordEx
 +LoadSecurityLib
 +RasEapFreeMemory
 +RasEapInvokeConfigUI
