@@ -174,7 +174,10 @@ def main():
                 existing_fields, existing = lists[folder]
                 kept = {dll: names for dll, names in existing.items() if dll not in dlls}
                 dlls.update(kept)
-                fields["source"] += "; " + existing_fields["source"]
+                if fields["source"] in existing_fields["source"]:
+                    fields["source"] = existing_fields["source"]
+                else:
+                    fields["source"] += "; " + existing_fields["source"]
                 print("exports: %s from CEM Porter, keeping %s" % (folder, " ".join(sorted(kept)) or "nothing else"))
             lists[folder] = (fields, dlls)
     layer(lists)
