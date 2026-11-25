@@ -2,8 +2,9 @@
 The runtime's sources: runtime/*.c and runtime/c99 for every target, and runtime/libc, the C library that coredll lacks below
 Windows CE 3.0, for the targets that need it.
 
-A runtime/libc file is built for a target unless the target imports every function it defines directly, so a ROM's own
-function is used where every device the target covers has it. A file named <name>-<arch>.S or .c is only for that architecture.
+A runtime/libc file is built for a target unless the target imports every function it defines directly from coredll, so a
+ROM's own function is used where every device the target covers has it. A file named <name>-<arch>.S or .c is only for that
+architecture.
 """
 import argparse
 import glob
@@ -60,16 +61,16 @@ def provided():
 
 
 def read_direct_imports(folder):
-    names = set()
-    for path in glob.glob(os.path.join(folder, "*.txt")):
-        names.update(line.strip() for line in open(path) if line.strip())
-    return names
+    path = os.path.join(folder, "coredll.txt")
+    if not os.path.exists(path):
+        return set()
+    return {line.strip() for line in open(path) if line.strip()}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Write the runtime/libc sources a target needs, one per line")
     parser.add_argument("--arch", required=True, choices=sorted(ARCHITECTURES))
-    parser.add_argument("--imports", required=True, help="folder of <dll>.txt direct import lists, from tools/manifests.py --output")
+    parser.add_argument("--imports", required=True, help="folder of <dll>.txt direct import lists, from tools/manifests.py --output, of which coredll.txt is read")
     parser.add_argument("--output", required=True)
     arguments = parser.parse_args()
     sources = libc_sources(arguments.arch, read_direct_imports(arguments.imports))
