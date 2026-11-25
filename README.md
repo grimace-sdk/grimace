@@ -7,15 +7,24 @@ A CMake toolchain for Windows CE programs and DLLs. It uses clang and lld, then 
 | Target | `GRIMACE_ARCH` | `GRIMACE_CE_VERSION` | `GRIMACE_PLATFORM` |
 | --- | --- | --- | --- |
 | MIPS CE 1.0, 2.0: Philips Velo, NEC MobilePro, Sharp Mobilon and other Handheld PCs | `mips` | `1`, `2` | `hpc` |
+| MIPS CE 2.01 to 2.12: Palm-size PCs (Philips Nino, Casio E-55, Compaq Aero 1520), IBM WorkPad z50, Casio cameras | `mips` | `2.01`, `2.11`, `2.12` | `palmsize`, `hpcpro`, `embedded` |
+| MIPS CE 3.0: Pocket PC 2000 (Casio Cassiopeia E-700), Handheld PC 2000 (NEC MobilePro 790) | `mips` | `3` | `pocketpc`, `hpc2000` |
+| MIPS CE 4.2, 6.0: NEC Rockhopper | `mips` | `4.2`, `6` | `embedded` |
 | SH3 CE 1.0, 1.01, 2.0: HP 300LX to 620LX, Casio Cassiopeia and other Handheld PCs | `sh3` | `1`, `1.01`, `2` | `hpc` |
+| SH3 CE 2.11: HP Jornada 680 | `sh3` | `2.11` | `hpcpro` |
+| SH3 CE 3.0: Pocket PC 2000 (HP Jornada 525 to 548) | `sh3` | `3` | `pocketpc` |
 | x86 CE 2.x: Clarion Joyride | `x86` | `2` | `autopc` |
+| ARM CE 2.11, 2.12: HP Jornada 820, Odo Poseidon | `arm` | `2.11`, `2.12` | `hpcpro`, `embedded` |
 | ARM CE 3.0: Handheld PC 2000 (HP Jornada 720), Pocket PC 2000 and 2002 (iPAQ) and later | `arm` | `3` | `hpc2000`, `pocketpc`, `embedded` |
+| ARM CE 4.1, 4.2: Windows CE .NET (SIMpad SL4, NEC MobilePro 900), Windows Mobile 2003 (iPAQ H4150, Medion MDPNA 100) | `arm` | `4.1`, `4.2` | `pocketpc`, `embedded` |
+| ARM CE 4.21: Windows Mobile 2003 Second Edition (Dell Axim X50, iPAQ rx3715) | `arm` | `4.21` | `pocketpc`, `smartphone` |
+| ARM CE 5.0, 5.1: Windows CE 5 (Siemens and Symbol panels), Windows Mobile 5 (iPAQ rx1950) | `arm` | `5`, `5.1` | `pocketpc`, `smartphone`, `embedded` |
 | ARM CE 5.2: Windows Mobile 6 to 6.5 (Trimble Juno SB) | `arm` | `5.2` | `pocketpc`, `smartphone` |
 | ARM CE 6.0: Sharp Brain, Windows Embedded CE 6 | `arm` | `6` | `brain`, `embedded` |
 
 - `GRIMACE_DEVICE` pins a target to one device. `python3 tools/manifests.py` lists them: `velo1`, `jornada720`, `junosb`, the Brains' `pwsh2`, `pwsb1`, `pwsh4`, `pwa7300` and `pwg5300`, and the devices imported from CEM Porter, named as in cerf-bundles (`ipaq_h3600_ppc2002`, `hp_620lx_ce2`).
 - Other platforms are `hpcpro` and `palmsize`.
-- grimace doesn't build for CE 2.01 to 2.12, 4.x, 5.0 or 5.1 yet. Their lists count towards an earlier version's targets on the same platform: Windows Mobile 2003 to 5.0 Pocket PCs towards ARM CE 3.0's.
+- A version is a target where some device has an export list at it. CE 7.0 and later aren't targets.
 
 ## LLVM
 
@@ -67,7 +76,7 @@ This gives `build/myapp.exe` and `build/mylib.dll`, with the linked `.elf` besid
 | Setting | |
 | --- | --- |
 | `GRIMACE_ARCH` | `mips` (default), `sh3`, `x86` or `arm` |
-| `GRIMACE_CE_VERSION` | the oldest version the program runs on: `3` for `arm` and `1` otherwise by default. `_WIN32_WCE` is `100`, `101`, `200`, `300`, `502` or `600` |
+| `GRIMACE_CE_VERSION` | the oldest version the program runs on: `3` for `arm` and `1` otherwise by default. `_WIN32_WCE` is the major version times 100 plus the minor: `101` for 1.01, `420` for 4.2, `502` for 5.2 |
 | `GRIMACE_PLATFORM`, `GRIMACE_DEVICE` | one platform's devices, or one device's ROM. See [Imports](#imports) |
 | `GRIMACE_RC_INCLUDES` | more folders to search for resource script headers |
 | `CMAKE_BUILD_TYPE` | `MinSizeRel` by default (`-Os`, plus `-fomit-frame-pointer` on ARM). `Debug` gives `-O0 -g`. `examples/CMakePresets.json` has a Debug preset for each target |
@@ -151,7 +160,7 @@ grimace_matrix(NAME "My App" SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR}/app PACKAGE
     TARGETS mips-ce1 sh3-ce1 x86-ce2 arm-ce3)
 ```
 
-- Targets are `<arch>-ce<version>`, with `ce101` for 1.01 and `ce52` for 5.2, and an optional `-<device>`: `mips-ce1-velo1`.
+- Targets are `<arch>-ce<version>` without the dot (`ce101` for 1.01, `ce421` for 4.21), and an optional `-<device>`: `mips-ce1-velo1`.
 - `GRIMACE_MIPS_LLVM`, `GRIMACE_SH3_LLVM`, `GRIMACE_X86_LLVM` and `GRIMACE_ARM_LLVM` (settings or environment variables) choose each architecture's LLVM. `CMAKE_ARGS` passes more settings to every build.
 - With `PACKAGE`, `build/packages` gets every target's CAB, self-installer and zip, and `<NAME>.ini` for the desktop Application Manager. It lists one CAB per processor, the build for the lowest version, which runs on later ones too.
 - `make packages` builds `examples/matrix`, the examples for every target.
@@ -260,7 +269,7 @@ grimace's own device headers, from Microsoft's public reference unless noted:
 | `grimace::rtti` | compiles the target with `-frtti`, for `dynamic_cast` and `typeid`. libc++ and the C++ runtime are built with RTTI, so their classes have type information, and `runtime/cxx/rtti.cpp` has `__dynamic_cast`. Programs without RTTI don't link any of it |
 | `grimace::iostreams` | `<iostream>`, `<sstream>` and `<fstream>`, from a second build of libc++'s streams with only the "C" locale, whose narrow characters are Latin-1. `std::cout` and `std::cerr` write to `stdout` and `stderr`. A program that uses them is about 140 KB bigger; others don't change |
 
-- On CE 3.0 and later the C++ standard library works: strings, containers, `<algorithm>`, `optional`, `variant`, smart pointers, `std::function`, ranges, `std::format`, `<chrono>`'s `system_clock` and `steady_clock`, `<system_error>` and `<stdexcept>`'s exception classes. There are no threads, locales (except with `grimace::iostreams`), `std::filesystem` or exceptions. See `examples/stl-text` and `examples/stl-collections`. Elsewhere, `include/new` and `include/initializer_list` are the only standard library headers.
+- On CE 3.0 and later, except on SH3, the C++ standard library works: strings, containers, `<algorithm>`, `optional`, `variant`, smart pointers, `std::function`, ranges, `std::format`, `<chrono>`'s `system_clock` and `steady_clock`, `<system_error>` and `<stdexcept>`'s exception classes. There are no threads, locales (except with `grimace::iostreams`), `std::filesystem` or exceptions. See `examples/stl-text` and `examples/stl-collections`. Elsewhere, `include/new` and `include/initializer_list` are the only standard library headers. clang's SuperH target doesn't support `_BitInt`, which libc++'s headers use.
 - `thread_local` works on ARM, MIPS and x86. A thread's variables aren't freed when it exits. clang's SuperH target doesn't support thread-local storage.
 - The headers' functions have C linkage in C++. Functions a DLL exports need `extern "C"`.
 - `include/grimace/cxx` is a header-only C++ layer: RAII handles, results instead of exceptions, a checked `format`, and a window base. See [its README](include/grimace/cxx/README.md).
@@ -313,13 +322,13 @@ With it set, the `.gdb` scripts load `nk.elf` and add the folder to the shared-l
 - Zero-initialised data takes no space in the file: `.data`'s virtual size covers it, as Microsoft's linker does.
 - Programs and DLLs have no `.pdata`, so CE can't unwind their frames: `__try` doesn't work in them, and a fault inside a window procedure ends the process.
 - The ARM target follows Microsoft's CE ARM calling standard as eVC3 compiles it; `make check-abi` checks it.
-- ARM CE 5.2 and 6.0 target ARMV4I: code is built for ARMv4T and returns with `bx`, as do the import stubs, so Thumb code in the ROM can call it and be called.
+- ARM CE 5.0 and later target ARMV4I: code is built for ARMv4T and returns with `bx`, as do the import stubs, so Thumb code in the ROM can call it and be called. Earlier versions target ARMV4 and return with `mov pc, lr`, since StrongARM devices such as the SIMpad (CE 4.1) have no `bx`. Windows Mobile 2003 ROMs are ARMV4, but some CE .NET 4.2 ROMs are ARMV4I, where Thumb code in the ROM can't call back into the program.
 
 ## Make
 
 | Target | |
 | --- | --- |
-| `examples-<target>` | build into `build/<target>`, for `mips-ce1`, `mips-ce2`, `sh3-ce1`, `sh3-ce101`, `sh3-ce2`, `x86-ce2`, `arm-ce3`, `arm-ce52` and `arm-ce6` |
+| `examples-<target>` | build into `build/<target>`, for each target in the Makefile's `TARGETS`: `mips-ce1` to `mips-ce6`, `sh3-ce1` to `sh3-ce3`, `x86-ce2` and `arm-ce211` to `arm-ce6` |
 | `examples` | all targets |
 | `packages-<target>`, `packages` | package the examples for a target, or build and package them for every target (`examples/matrix`) |
 | `check` | `check-abi`, `check-cxx-headers`, `check-stdlib`, `check-lazy`, `check-libc`, `check-ce6`, `check-wm`, `examples` and `check-tables` |

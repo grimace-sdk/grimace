@@ -5,6 +5,9 @@ import os
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import manifests
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMMON_FLAGS = ["-fshort-wchar", "-ffreestanding", "-nostdlibinc", "-std=c++20", "-fno-exceptions", "-fno-rtti", "-x", "c++"]
 ARCHITECTURES = {
@@ -13,9 +16,7 @@ ARCHITECTURES = {
     "x86": {"target": ["--target=i486-unknown-none-elf", "-malign-double", "-nostdinc++"], "defines": ["-D_X86_", "-Dx86"]},
     "arm": {"target": ["--target=armv4-unknown-none-wince", "-mcpu=strongarm", "-marm", "-mfloat-abi=soft"], "defines": ["-DARM", "-D_ARM_", "-DARMV4"]},
 }
-VERSIONS = {"mips": [1, 2], "sh3": [1, 101, 2], "x86": [2], "arm": [3, 52, 6]}
-WIN32_WCE = {1: 100, 101: 101, 2: 200, 3: 300, 52: 502, 6: 600}
-VERSION_NAMES = {1: "1.0", 101: "1.01", 2: "2.0", 3: "3.0", 52: "5.2", 6: "6.0"}
+VERSIONS = {arch: sorted({manifest.version for manifest in manifests.manifests() if manifest.arch == arch}) for arch in ARCHITECTURES}
 
 
 def vendored_headers():
@@ -41,7 +42,7 @@ def libcxx_include(clang):
 
 def compile_source(clang, version, arch, target_arch, source, extra, libcxx=None):
     standard = ["-nostdinc++", "-isystem", os.path.join(ROOT, "include", "grimace", "libcxx"), "-isystem", libcxx] if libcxx else []
-    command = [clang, *ARCHITECTURES[target_arch]["target"], *COMMON_FLAGS, *ARCHITECTURES[arch]["defines"], "-D_WIN32_WCE=%d" % WIN32_WCE[version],
+    command = [clang, *ARCHITECTURES[target_arch]["target"], *COMMON_FLAGS, *ARCHITECTURES[arch]["defines"], "-D_WIN32_WCE=%d" % version,
                *standard, "-isystem" if libcxx else "-I", os.path.join(ROOT, "include"), "-isystem" if libcxx else "-I",
                os.path.join(ROOT, "include", "w32api"), *extra, "-"]
     return subprocess.run(command, input=source, capture_output=True, text=True)
@@ -49,7 +50,7 @@ def compile_source(clang, version, arch, target_arch, source, extra, libcxx=None
 
 def check_libcxx(clang, version, arch, target_arch):
     libcxx = libcxx_include(clang)
-    if not libcxx or WIN32_WCE[version] < 300 or arch == "sh3":
+    if not libcxx or version < 300 or arch == "sh3":
         return []
     problems = []
     for header in STANDARD_HEADERS:
@@ -96,7 +97,7 @@ FORMAT_ERRORS = [
 
 def check_format_errors(clang, version, arch, target_arch):
     problems = []
-    if WIN32_WCE[version] < 300:
+    if version < 300:
         return problems
     for expression, expected in FORMAT_ERRORS:
         source = "#include <windows.h>\n#include <grimace/cxx/format.h>\nvoid test() { %s; }\n" % expression
@@ -139,7 +140,7 @@ if __name__ == "__main__":
         problems = check(arguments.clang, version, arguments.arch, arguments.target_arch or arguments.arch)
         problems += check_libcxx(arguments.clang, version, arguments.arch, arguments.target_arch or arguments.arch)
         for problem in problems:
-            print("CE %s%s: %s" % (VERSION_NAMES[version], label, problem), file=sys.stderr)
+            print("CE %s%s: %s" % (manifests.VERSION_NAMES[version], label, problem), file=sys.stderr)
         failed = failed or bool(problems)
-        print("CE %s%s: %d problems" % (VERSION_NAMES[version], label, len(problems)))
+        print("CE %s%s: %d problems" % (manifests.VERSION_NAMES[version], label, len(problems)))
     sys.exit(1 if failed else 0)

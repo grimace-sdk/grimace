@@ -48,10 +48,19 @@ jobs:
 
       - name: Run the checks and build the examples, with no warnings
         run: |
-          make check-cxx-headers-mips check-cxx-headers-sh3 check-cxx-headers-arm check-abi check-stdlib \
-            examples-mips-ce1 examples-mips-ce2 examples-sh3-ce1 examples-sh3-ce101 examples-sh3-ce2 examples-arm-ce3 examples-arm-ce52 examples-arm-ce6 check-ce6 \
-            check-lazy-mips-ce1 check-lazy-mips-ce2 check-lazy-sh3-ce1 check-lazy-sh3-ce101 check-lazy-sh3-ce2 check-lazy-arm-ce3 check-lazy-arm-ce52 check-lazy-arm-ce6 \
-            check-libc-host check-libc-mips-ce1 check-libc-mips-ce2 check-libc-sh3-ce1 check-libc-sh3-ce101 check-libc-sh3-ce2 check-libc-arm-ce3 check-libc-arm-ce52 check-libc-arm-ce6 2>&1 | tee build.log
+          make check-cxx-headers-mips check-cxx-headers-sh3 check-cxx-headers-arm check-abi check-stdlib check-ce6 check-libc-host \
+            examples-mips-ce1 examples-mips-ce2 examples-mips-ce201 examples-mips-ce211 examples-mips-ce212 examples-mips-ce3 \
+            examples-mips-ce42 examples-mips-ce6 examples-sh3-ce1 examples-sh3-ce101 examples-sh3-ce2 examples-sh3-ce211 examples-sh3-ce3 \
+            examples-arm-ce211 examples-arm-ce212 examples-arm-ce3 examples-arm-ce41 examples-arm-ce42 examples-arm-ce421 examples-arm-ce5 \
+            examples-arm-ce51 examples-arm-ce52 examples-arm-ce6 \
+            check-lazy-mips-ce1 check-lazy-mips-ce2 check-lazy-mips-ce201 check-lazy-mips-ce211 check-lazy-mips-ce212 check-lazy-mips-ce3 \
+            check-lazy-mips-ce42 check-lazy-mips-ce6 check-lazy-sh3-ce1 check-lazy-sh3-ce101 check-lazy-sh3-ce2 check-lazy-sh3-ce211 \
+            check-lazy-sh3-ce3 check-lazy-arm-ce211 check-lazy-arm-ce212 check-lazy-arm-ce3 check-lazy-arm-ce41 check-lazy-arm-ce42 \
+            check-lazy-arm-ce421 check-lazy-arm-ce5 check-lazy-arm-ce51 check-lazy-arm-ce52 check-lazy-arm-ce6 \
+            check-libc-mips-ce1 check-libc-mips-ce2 check-libc-mips-ce201 check-libc-mips-ce211 check-libc-mips-ce212 check-libc-mips-ce3 \
+            check-libc-mips-ce42 check-libc-mips-ce6 check-libc-sh3-ce1 check-libc-sh3-ce101 check-libc-sh3-ce2 check-libc-sh3-ce211 \
+            check-libc-sh3-ce3 check-libc-arm-ce211 check-libc-arm-ce212 check-libc-arm-ce3 check-libc-arm-ce41 check-libc-arm-ce42 \
+            check-libc-arm-ce421 check-libc-arm-ce5 check-libc-arm-ce51 check-libc-arm-ce52 check-libc-arm-ce6 2>&1 | tee build.log
           ! grep -i "warning:" build.log
 
       - name: Package the examples
@@ -63,6 +72,8 @@ jobs:
         run: |
           make examples-mips-ce1 examples-mips-ce2 DEVICE=velo1 2>&1 | tee build-devices.log
           make examples-arm-ce3 DEVICE=jornada720 2>&1 | tee -a build-devices.log
+          make examples-arm-ce42 DEVICE=medion_mdpna100 2>&1 | tee -a build-devices.log
+          make examples-arm-ce421 DEVICE=dell_axim_x50_wm2003se 2>&1 | tee -a build-devices.log
           ! grep -i "warning:" build-devices.log
 
       - name: Check the x86 headers and build the x86 examples, with no warnings

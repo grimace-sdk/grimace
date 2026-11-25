@@ -2,7 +2,8 @@ TOOLCHAIN = $(CURDIR)/cmake/toolchain.cmake
 CLANG ?= $(firstword $(wildcard $(CURDIR)/llvm/bin/clang) $(wildcard $(shell brew --prefix llvm 2>/dev/null)/bin/clang) clang)
 ROM ?= $(GRIMACE_ROM)
 EXPORT_DLLS = addrstor asform ceshell commctrl commdlg coredll cxport htmlview imgdecmp inkx mlang mqoa msgstore msmqrt mshtml ndis ole32 oleaut32 richink secur32 shdocvw tnefutil toolhelp urlmon webview wininet winscard winsock
-TARGETS = mips-ce1 mips-ce2 sh3-ce1 sh3-ce101 sh3-ce2 x86-ce2 arm-ce3 arm-ce52 arm-ce6
+TARGETS = mips-ce1 mips-ce2 mips-ce201 mips-ce211 mips-ce212 mips-ce3 mips-ce42 mips-ce6 sh3-ce1 sh3-ce101 sh3-ce2 sh3-ce211 sh3-ce3 x86-ce2 \
+	arm-ce211 arm-ce212 arm-ce3 arm-ce41 arm-ce42 arm-ce421 arm-ce5 arm-ce51 arm-ce52 arm-ce6
 CE6_DEVICES = pwsh2 pwsb1 pwsh4 pwa7300 pwg5300
 
 llvm = $(if $(GRIMACE_$(1)_LLVM),-DGRIMACE_LLVM_ROOT=$(GRIMACE_$(1)_LLVM))
@@ -33,11 +34,26 @@ endef
 
 $(eval $(call target,mips-ce1,mips,1,MIPS))
 $(eval $(call target,mips-ce2,mips,2,MIPS))
+$(eval $(call target,mips-ce201,mips,2.01,MIPS))
+$(eval $(call target,mips-ce211,mips,2.11,MIPS))
+$(eval $(call target,mips-ce212,mips,2.12,MIPS))
+$(eval $(call target,mips-ce3,mips,3,MIPS))
+$(eval $(call target,mips-ce42,mips,4.2,MIPS))
+$(eval $(call target,mips-ce6,mips,6,MIPS))
 $(eval $(call target,sh3-ce1,sh3,1,SH3))
 $(eval $(call target,sh3-ce101,sh3,1.01,SH3))
 $(eval $(call target,sh3-ce2,sh3,2,SH3))
+$(eval $(call target,sh3-ce211,sh3,2.11,SH3))
+$(eval $(call target,sh3-ce3,sh3,3,SH3))
 $(eval $(call target,x86-ce2,x86,2,X86))
+$(eval $(call target,arm-ce211,arm,2.11,ARM))
+$(eval $(call target,arm-ce212,arm,2.12,ARM))
 $(eval $(call target,arm-ce3,arm,3,ARM))
+$(eval $(call target,arm-ce41,arm,4.1,ARM))
+$(eval $(call target,arm-ce42,arm,4.2,ARM))
+$(eval $(call target,arm-ce421,arm,4.21,ARM))
+$(eval $(call target,arm-ce5,arm,5,ARM))
+$(eval $(call target,arm-ce51,arm,5.1,ARM))
 $(eval $(call target,arm-ce52,arm,5.2,ARM))
 $(eval $(call target,arm-ce6,arm,6,ARM))
 

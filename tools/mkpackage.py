@@ -25,6 +25,7 @@ import sys
 import zipfile
 
 import cab
+import manifests
 import selfinstall
 
 
@@ -85,8 +86,7 @@ def build(description_path):
     return written
 
 
-VERSION_ORDER = {"1": 0, "101": 1, "2": 2, "3": 3, "52": 4, "6": 5}
-LABEL = re.compile(r"-(mips|sh3|x86|arm)-ce(1|101|2|3|52|6)(-[^.]+)?\.cab$")
+LABEL = re.compile(r"-(mips|sh3|x86|arm)-ce(%s)(-[^.]+)?\.cab$" % "|".join(sorted(manifests.LABELS, key=len, reverse=True)))
 
 
 def choose_cabs(names):
@@ -96,7 +96,7 @@ def choose_cabs(names):
         match = LABEL.search(name)
         if not match:
             continue
-        rank = (bool(match.group(3)), VERSION_ORDER[match.group(2)])
+        rank = (bool(match.group(3)), manifests.LABELS[match.group(2)])
         if match.group(1) not in chosen or rank < chosen[match.group(1)][0]:
             chosen[match.group(1)] = (rank, name)
     return [name for _, name in sorted(chosen.values(), key=lambda item: item[1])]

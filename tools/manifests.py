@@ -18,7 +18,7 @@ WIN32_WCE = {"1": 100, "1.01": 101, "2": 200, "2.01": 201, "2.11": 211, "2.12": 
              "5.1": 501, "5.2": 502, "6": 600}
 VERSION_NAMES = {100: "1.0", 101: "1.01", 200: "2.0", 201: "2.01", 211: "2.11", 212: "2.12", 300: "3.0", 410: "4.1", 420: "4.2", 421: "4.21",
                  500: "5.0", 501: "5.1", 502: "5.2", 600: "6.0"}
-TARGET_VERSIONS = {100, 101, 200, 300, 502, 600}
+LABELS = {name.replace(".", ""): version for name, version in WIN32_WCE.items()}
 SHARED = os.path.join(EXPORTS, "shared")
 EXCEPTIONAL_PLATFORM = "embedded"
 
@@ -154,8 +154,6 @@ def targets():
     """Every target the headers distinguish: each architecture and version with a list, plus each platform and device."""
     found = []
     for manifest in sorted(manifests(), key=lambda manifest: (manifest.arch, manifest.version)):
-        if manifest.version not in TARGET_VERSIONS:
-            continue
         generic = Target(manifest.arch, manifest.version)
         if not any(target.condition() == generic.condition() for target in found):
             found.append(generic)
@@ -163,8 +161,6 @@ def targets():
                 for platform in sorted({other.platform for other in manifests() if other.arch == manifest.arch and other.version == manifest.version}):
                     found.append(Target(manifest.arch, manifest.version, platform=platform))
     for manifest in manifests():
-        if manifest.version not in TARGET_VERSIONS:
-            continue
         for device in manifest.devices:
             found.append(Target(manifest.arch, manifest.version, device=device))
     return found

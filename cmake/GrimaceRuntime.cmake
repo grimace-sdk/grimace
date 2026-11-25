@@ -2,9 +2,9 @@
 include_guard(GLOBAL)
 
 set(GRIMACE_IMPORTS_DIR "${CMAKE_BINARY_DIR}/grimace/imports")
-# Import stubs are assembly, so they need the ARM variant: ARMv4I on CE 4.0 and later.
+# Import stubs are assembly, so they need the ARM variant: ARMv4I on CE 5.0 and later.
 set(GRIMACE_IMPLIB_ARCH "${GRIMACE_ARCH}")
-if(GRIMACE_ARCH STREQUAL "arm" AND GRIMACE_WIN32_WCE GREATER_EQUAL 400)
+if(GRIMACE_ARCH STREQUAL "arm" AND GRIMACE_WIN32_WCE GREATER_EQUAL 500)
     set(GRIMACE_IMPLIB_ARCH armv4i)
 endif()
 
