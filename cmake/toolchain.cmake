@@ -109,8 +109,9 @@ foreach(define IN LISTS GRIMACE_ARCH_DEFINES)
     string(APPEND CMAKE_C_FLAGS_INIT " -D${define}")
 endforeach()
 set(CMAKE_CXX_FLAGS_INIT "${CMAKE_C_FLAGS_INIT} ${GRIMACE_CXX_TARGET_FLAGS} -std=c++20 -fno-exceptions -fno-rtti -fno-threadsafe-statics")
-# Use libc++ when this LLVM build ships its headers and sources, from CE 3.0 up.
-if(GRIMACE_WIN32_WCE GREATER_EQUAL 300 AND EXISTS "${GRIMACE_LLVM_ROOT}/include/c++/v1/__config" AND EXISTS "${GRIMACE_LLVM_ROOT}/share/libcxx/src/string.cpp")
+# Use libc++ when this LLVM build ships its headers and sources, from CE 3.0 up. Not on SH3: clang's SuperH target
+# doesn't support _BitInt, which libc++'s headers use.
+if(GRIMACE_WIN32_WCE GREATER_EQUAL 300 AND NOT GRIMACE_ARCH STREQUAL "sh3" AND EXISTS "${GRIMACE_LLVM_ROOT}/include/c++/v1/__config" AND EXISTS "${GRIMACE_LLVM_ROOT}/share/libcxx/src/string.cpp")
     set(GRIMACE_LIBCXX ON)
     string(APPEND CMAKE_CXX_FLAGS_INIT " -nostdinc++")
 else()

@@ -49,7 +49,7 @@ def compile_source(clang, version, arch, target_arch, source, extra, libcxx=None
 
 def check_libcxx(clang, version, arch, target_arch):
     libcxx = libcxx_include(clang)
-    if not libcxx or WIN32_WCE[version] < 300:
+    if not libcxx or WIN32_WCE[version] < 300 or arch == "sh3":
         return []
     problems = []
     for header in STANDARD_HEADERS:
