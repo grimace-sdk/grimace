@@ -19,7 +19,7 @@ jobs:
       run:
         shell: bash
     env:
-      GRIMACE_LLVM_RELEASE: v7
+      GRIMACE_LLVM_RELEASE: v8
     steps:
       - uses: actions/checkout@v7
 

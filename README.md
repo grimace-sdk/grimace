@@ -36,6 +36,7 @@ A CMake toolchain for Windows CE programs and DLLs. It uses clang and lld, then 
 - The toolchain uses, in order: `GRIMACE_LLVM_ROOT` (a CMake setting or environment variable), `llvm` in this folder (a link to the unpacked release), Homebrew's LLVM, then the `clang` on `PATH`.
 - The macOS binaries aren't notarized: if a browser downloaded the tarball, run `xattr -dr com.apple.quarantine` on the unpacked folder.
 - Other LLVMs, and llvm-builds before v5, inline 1, 2 and 4-byte atomics on MIPS with `ll` and `sc`, which MIPS I processors lack.
+- llvm-builds before v8, and LLVM 24 development builds before llvm/llvm-project#245716, fold constant offsets into `%lo(sym+offset)` under a shared `%hi(sym)` on MIPS I, so an access at a constant offset into a large static can land 64 KB short. LLVM 23 releases don't.
 - From v6, ARM CE uses `.init_array` for constructors, and on ARM and SH3 CE, globals of two bytes or more, string literals included, are 4-byte aligned, as Microsoft's compilers align them. CE reads some names as words, such as `CreateAPISet`'s, which fault if misaligned. MIPS isn't covered, since its triple isn't CE's.
 
 ## Usage
