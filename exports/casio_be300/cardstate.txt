@@ -1,0 +1,4 @@
+CSAPIDeregisterJacketDetect
+CSAPIGetState
+CSAPIGetTuple
+CSAPIRegisterJacketDetect

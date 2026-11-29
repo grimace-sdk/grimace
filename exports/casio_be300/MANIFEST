@@ -1,0 +1,7 @@
+arch: mips
+version: 3
+platform: embedded
+device: casio_be300
+source: Casio BE-300, Windows CE ROM be300-full-nand.bin in cerf-bundles/casio_be300, read with CEM Porter's tools/compat-tables.mjs
+base: mips-ce3
+without: addrstor adosync asform calstore cedrmutil ceshell citydb dayview find htmlview ieceext imap4 imgdecmp inkx ircomm irdastk jscript ldap mfcce300 mlang mnthview msgstore msxml note_prj office olece300 pegobj pimdlg pimres pimstore pimutil pvbform2 pvbhost2 pwwiff pxl2xls pxl_res pxlfile richink rsabase shlwapi smtp termctrl tnefex tnefu tnefutil urlmon vbscript voicedll voicepwr webview wininet xls2pxl

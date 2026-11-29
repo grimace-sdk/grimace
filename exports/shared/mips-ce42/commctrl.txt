@@ -1,7 +1,14 @@
 +CommandBar_AlignAdornments
++DPA_Create
 +DPA_DestroyCallback
 +DPA_Grow
++DPA_InsertPtr
 +DPA_SetPtr
++DPA_Sort
++DSA_Clone
++DSA_DestroyCallback
++DSA_EnumCallback
++DSA_Search
 +Header_Init
 +InitCapEdit
 +InitDateClasses
@@ -16,7 +23,7 @@
 +InitTrackBar
 +InitUpDownClass
 +ListView_Init
++ListView_SetItemSpacing
 +TV_Init
 +Tab_Init
--DoReaderMode
 -StrToIntW

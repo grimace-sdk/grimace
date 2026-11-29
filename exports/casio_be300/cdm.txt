@@ -1,0 +1,5 @@
++CreatePMObj
++DeleteDelayedIntObj
++SetCritIntTime
++VRB_GetResDma
++VRB_RelResDma

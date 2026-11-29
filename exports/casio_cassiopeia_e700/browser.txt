@@ -1,1 +1,10 @@
-+InternetCanonicalizeUrlW
+CommitUrlCacheEntryW
+DeleteUrlCacheEntryW
+FindCloseUrlCache
+FindFirstUrlCacheEntryExW
+FindNextUrlCacheEntryExW
+GetUrlCacheEntryInfoExW
+InternetCanonicalizeUrlW
+InternetCrackUrlW
+RetrieveUrlCacheEntryFileW
+UnlockUrlCacheEntryFileW

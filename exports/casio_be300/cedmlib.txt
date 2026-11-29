@@ -1,0 +1,8 @@
+ClearWDT
+CreateWDT
+DeleteWDT
+IsEnoughBattery
+ReadPortDataEx
+StartWDT
+StopWDT
+WritePortDataEx

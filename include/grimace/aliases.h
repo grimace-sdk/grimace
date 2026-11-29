@@ -126,6 +126,9 @@ extern "C" {
 #if GRIMACE_WCE == 300 && GRIMACE_MIPS && !defined(GRIMACE_DEVICE) && !defined(GRIMACE_PLATFORM)
 #include <grimace/aliases/mips-ce3.h>
 #endif
+#if GRIMACE_WCE == 300 && GRIMACE_MIPS && !defined(GRIMACE_DEVICE) && defined(GRIMACE_PLATFORM_EMBEDDED)
+#include <grimace/aliases/mips-ce3-embedded.h>
+#endif
 #if GRIMACE_WCE == 300 && GRIMACE_MIPS && !defined(GRIMACE_DEVICE) && defined(GRIMACE_PLATFORM_HPC2000)
 #include <grimace/aliases/mips-ce3-hpc2000.h>
 #endif
@@ -200,6 +203,9 @@ extern "C" {
 #endif
 #if GRIMACE_WCE == 600 && GRIMACE_ARM && defined(GRIMACE_DEVICE_PWSH4)
 #include <grimace/aliases/arm-ce6-pwsh4.h>
+#endif
+#if GRIMACE_WCE == 300 && GRIMACE_MIPS && defined(GRIMACE_DEVICE_CASIO_BE300)
+#include <grimace/aliases/mips-ce3-casio_be300.h>
 #endif
 #if GRIMACE_WCE == 100 && GRIMACE_SH3 && defined(GRIMACE_DEVICE_CASIO_CASSIOPEIA_A11_CE1)
 #include <grimace/aliases/sh3-ce1-casio_cassiopeia_a11_ce1.h>

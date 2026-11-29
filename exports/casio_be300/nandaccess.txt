@@ -1,0 +1,7 @@
+NANDClearAccessFlag
+NANDClose
+NANDGetAccessFlag
+NANDGetInfo
+NANDOpen
+NANDReadSector
+NANDWriteSector

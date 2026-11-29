@@ -1,0 +1,4 @@
+CA_GetInstallDrv
+CA_Install
+CA_Uninstall
+MyGetLastError

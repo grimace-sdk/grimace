@@ -71,6 +71,7 @@ jobs:
       - name: Build the examples pinned to each device, with no warnings
         run: |
           make examples-mips-ce1 examples-mips-ce2 DEVICE=velo1 2>&1 | tee build-devices.log
+          make examples-mips-ce3 DEVICE=casio_be300 2>&1 | tee -a build-devices.log
           make examples-arm-ce3 DEVICE=jornada720 2>&1 | tee -a build-devices.log
           make examples-arm-ce42 DEVICE=medion_mdpna100 2>&1 | tee -a build-devices.log
           make examples-arm-ce421 DEVICE=dell_axim_x50_wm2003se 2>&1 | tee -a build-devices.log

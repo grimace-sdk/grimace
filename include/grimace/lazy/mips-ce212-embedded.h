@@ -26,6 +26,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_CharPrevA;
 extern struct grimace_lazy_import __grimace_lazy_import_CharPrevExA;
 #define __grimace_lazy_CharToOemA 1
 extern struct grimace_lazy_import __grimace_lazy_import_CharToOemA;
+#define __grimace_lazy_CharUpperA 1
+extern struct grimace_lazy_import __grimace_lazy_import_CharUpperA;
 #define __grimace_lazy_ChildWindowFromPointEx 1
 extern struct grimace_lazy_import __grimace_lazy_import_ChildWindowFromPointEx;
 #define __grimace_lazy_ChooseFontW 1
@@ -40,6 +42,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_CloseEventLog;
 extern struct grimace_lazy_import __grimace_lazy_import_CloseMsgQueue;
 #define __grimace_lazy_CommDlgExtendedError 1
 extern struct grimace_lazy_import __grimace_lazy_import_CommDlgExtendedError;
+#define __grimace_lazy_CompareStringA 1
+extern struct grimace_lazy_import __grimace_lazy_import_CompareStringA;
 #define __grimace_lazy_ConvertThreadToFiber 1
 extern struct grimace_lazy_import __grimace_lazy_import_ConvertThreadToFiber;
 #define __grimace_lazy_CopyAcceleratorTable 1
@@ -54,14 +58,20 @@ extern struct grimace_lazy_import __grimace_lazy_import_CreateCursor;
 extern struct grimace_lazy_import __grimace_lazy_import_CreateDirectoryA;
 #define __grimace_lazy_CreateEnhMetaFileW 1
 extern struct grimace_lazy_import __grimace_lazy_import_CreateEnhMetaFileW;
+#define __grimace_lazy_CreateEventA 1
+extern struct grimace_lazy_import __grimace_lazy_import_CreateEventA;
 #define __grimace_lazy_CreateFiber 1
 extern struct grimace_lazy_import __grimace_lazy_import_CreateFiber;
+#define __grimace_lazy_CreateFileA 1
+extern struct grimace_lazy_import __grimace_lazy_import_CreateFileA;
 #define __grimace_lazy_CreateFileMappingA 1
 extern struct grimace_lazy_import __grimace_lazy_import_CreateFileMappingA;
 #define __grimace_lazy_CreateHalftonePalette 1
 extern struct grimace_lazy_import __grimace_lazy_import_CreateHalftonePalette;
 #define __grimace_lazy_CreateMsgQueue 1
 extern struct grimace_lazy_import __grimace_lazy_import_CreateMsgQueue;
+#define __grimace_lazy_CreateMutexA 1
+extern struct grimace_lazy_import __grimace_lazy_import_CreateMutexA;
 #define __grimace_lazy_CreatePolygonRgn 1
 extern struct grimace_lazy_import __grimace_lazy_import_CreatePolygonRgn;
 #define __grimace_lazy_CreateSemaphoreW 1
@@ -86,6 +96,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_DefWindowProcA;
 extern struct grimace_lazy_import __grimace_lazy_import_DeleteEnhMetaFile;
 #define __grimace_lazy_DeleteFiber 1
 extern struct grimace_lazy_import __grimace_lazy_import_DeleteFiber;
+#define __grimace_lazy_DeleteFileA 1
+extern struct grimace_lazy_import __grimace_lazy_import_DeleteFileA;
 #define __grimace_lazy_DeregisterEventSource 1
 extern struct grimace_lazy_import __grimace_lazy_import_DeregisterEventSource;
 #define __grimace_lazy_DestroyCursor 1
@@ -104,6 +116,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_DuplicateHandle;
 extern struct grimace_lazy_import __grimace_lazy_import_EndDoc;
 #define __grimace_lazy_EndPage 1
 extern struct grimace_lazy_import __grimace_lazy_import_EndPage;
+#define __grimace_lazy_EnumChildWindows 1
+extern struct grimace_lazy_import __grimace_lazy_import_EnumChildWindows;
 #define __grimace_lazy_EnumDisplayMonitors 1
 extern struct grimace_lazy_import __grimace_lazy_import_EnumDisplayMonitors;
 #define __grimace_lazy_EnumFontFamiliesExW 1
@@ -116,6 +130,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_EnumPropsEx;
 extern struct grimace_lazy_import __grimace_lazy_import_ExpandEnvironmentStringsA;
 #define __grimace_lazy_ExtCreateRegion 1
 extern struct grimace_lazy_import __grimace_lazy_import_ExtCreateRegion;
+#define __grimace_lazy_ExtSelectClipRgn 1
+extern struct grimace_lazy_import __grimace_lazy_import_ExtSelectClipRgn;
 #define __grimace_lazy_ExtTextOutA 1
 extern struct grimace_lazy_import __grimace_lazy_import_ExtTextOutA;
 #define __grimace_lazy_FileTimeToDosDateTime 1
@@ -132,8 +148,12 @@ extern struct grimace_lazy_import __grimace_lazy_import_FindFirstFileExW;
 extern struct grimace_lazy_import __grimace_lazy_import_FindNextChangeNotification;
 #define __grimace_lazy_FindNextFileA 1
 extern struct grimace_lazy_import __grimace_lazy_import_FindNextFileA;
+#define __grimace_lazy_FindResourceA 1
+extern struct grimace_lazy_import __grimace_lazy_import_FindResourceA;
 #define __grimace_lazy_FindWindowA 1
 extern struct grimace_lazy_import __grimace_lazy_import_FindWindowA;
+#define __grimace_lazy_FormatMessageA 1
+extern struct grimace_lazy_import __grimace_lazy_import_FormatMessageA;
 #define __grimace_lazy_FreePhysMem 1
 extern struct grimace_lazy_import __grimace_lazy_import_FreePhysMem;
 #define __grimace_lazy_GetBitmapBits 1
@@ -152,6 +172,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_GetCurrentDirectoryW;
 extern struct grimace_lazy_import __grimace_lazy_import_GetCurrentPositionEx;
 #define __grimace_lazy_GetDIBColorTable 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetDIBColorTable;
+#define __grimace_lazy_GetDIBits 1
+extern struct grimace_lazy_import __grimace_lazy_import_GetDIBits;
 #define __grimace_lazy_GetDateFormatA 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetDateFormatA;
 #define __grimace_lazy_GetDevicePower 1
@@ -162,6 +184,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_GetDevicePowerState;
 extern struct grimace_lazy_import __grimace_lazy_import_GetDiskFreeSpaceW;
 #define __grimace_lazy_GetEnvironmentVariableA 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetEnvironmentVariableA;
+#define __grimace_lazy_GetFileAttributesA 1
+extern struct grimace_lazy_import __grimace_lazy_import_GetFileAttributesA;
 #define __grimace_lazy_GetFileAttributesExW 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetFileAttributesExW;
 #define __grimace_lazy_GetFileSecurityW 1
@@ -182,6 +206,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_GetIconInfo;
 extern struct grimace_lazy_import __grimace_lazy_import_GetKeyboardLayoutList;
 #define __grimace_lazy_GetKeyboardType 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetKeyboardType;
+#define __grimace_lazy_GetLastActivePopup 1
+extern struct grimace_lazy_import __grimace_lazy_import_GetLastActivePopup;
 #define __grimace_lazy_GetLocaleInfoA 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetLocaleInfoA;
 #define __grimace_lazy_GetMenuItemCount 1
@@ -194,6 +220,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_GetMenuStringW;
 extern struct grimace_lazy_import __grimace_lazy_import_GetMessageTime;
 #define __grimace_lazy_GetModuleFileNameA 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetModuleFileNameA;
+#define __grimace_lazy_GetModuleHandleA 1
+extern struct grimace_lazy_import __grimace_lazy_import_GetModuleHandleA;
 #define __grimace_lazy_GetMonitorInfo 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetMonitorInfo;
 #define __grimace_lazy_GetMsgQueueInfo 1
@@ -224,8 +252,12 @@ extern struct grimace_lazy_import __grimace_lazy_import_GetSystemPowerStatusEx;
 extern struct grimace_lazy_import __grimace_lazy_import_GetSystemPowerStatusEx2;
 #define __grimace_lazy_GetSystemTimeAsFileTime 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetSystemTimeAsFileTime;
+#define __grimace_lazy_GetTempFileNameA 1
+extern struct grimace_lazy_import __grimace_lazy_import_GetTempFileNameA;
 #define __grimace_lazy_GetTempFileNameW 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetTempFileNameW;
+#define __grimace_lazy_GetTempPathA 1
+extern struct grimace_lazy_import __grimace_lazy_import_GetTempPathA;
 #define __grimace_lazy_GetTextAlign 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetTextAlign;
 #define __grimace_lazy_GetTextCharacterExtra 1
@@ -234,6 +266,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_GetTextCharacterExtra;
 extern struct grimace_lazy_import __grimace_lazy_import_GetTimeFormatA;
 #define __grimace_lazy_GetUserNameA 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetUserNameA;
+#define __grimace_lazy_GetVersionExA 1
+extern struct grimace_lazy_import __grimace_lazy_import_GetVersionExA;
 #define __grimace_lazy_GetViewportExtEx 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetViewportExtEx;
 #define __grimace_lazy_GetViewportOrgEx 1
@@ -242,10 +276,14 @@ extern struct grimace_lazy_import __grimace_lazy_import_GetViewportOrgEx;
 extern struct grimace_lazy_import __grimace_lazy_import_GetVolumeInformationA;
 #define __grimace_lazy_GetWindowExtEx 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetWindowExtEx;
+#define __grimace_lazy_GetWindowLongA 1
+extern struct grimace_lazy_import __grimace_lazy_import_GetWindowLongA;
 #define __grimace_lazy_GetWindowOrgEx 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetWindowOrgEx;
 #define __grimace_lazy_GetWindowTextA 1
 extern struct grimace_lazy_import __grimace_lazy_import_GetWindowTextA;
+#define __grimace_lazy_GetWindowsDirectoryA 1
+extern struct grimace_lazy_import __grimace_lazy_import_GetWindowsDirectoryA;
 #define __grimace_lazy_GlobalAddAtomW 1
 extern struct grimace_lazy_import __grimace_lazy_import_GlobalAddAtomW;
 #define __grimace_lazy_GlobalDeleteAtom 1
@@ -274,12 +312,18 @@ extern struct grimace_lazy_import __grimace_lazy_import_IsProcessorFeaturePresen
 extern struct grimace_lazy_import __grimace_lazy_import_LPtoDP;
 #define __grimace_lazy_LineTo 1
 extern struct grimace_lazy_import __grimace_lazy_import_LineTo;
+#define __grimace_lazy_LoadCursorA 1
+extern struct grimace_lazy_import __grimace_lazy_import_LoadCursorA;
 #define __grimace_lazy_LoadKeyboardLayoutW 1
 extern struct grimace_lazy_import __grimace_lazy_import_LoadKeyboardLayoutW;
+#define __grimace_lazy_LoadLibraryA 1
+extern struct grimace_lazy_import __grimace_lazy_import_LoadLibraryA;
 #define __grimace_lazy_LoadLibraryExW 1
 extern struct grimace_lazy_import __grimace_lazy_import_LoadLibraryExW;
 #define __grimace_lazy_LoadMenuA 1
 extern struct grimace_lazy_import __grimace_lazy_import_LoadMenuA;
+#define __grimace_lazy_LoadStringA 1
+extern struct grimace_lazy_import __grimace_lazy_import_LoadStringA;
 #define __grimace_lazy_LockFileEx 1
 extern struct grimace_lazy_import __grimace_lazy_import_LockFileEx;
 #define __grimace_lazy_LockWindowUpdate 1
@@ -310,6 +354,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_OpenEventW;
 extern struct grimace_lazy_import __grimace_lazy_import_OpenMsgQueue;
 #define __grimace_lazy_OpenMutexA 1
 extern struct grimace_lazy_import __grimace_lazy_import_OpenMutexA;
+#define __grimace_lazy_OutputDebugStringA 1
+extern struct grimace_lazy_import __grimace_lazy_import_OutputDebugStringA;
 #define __grimace_lazy_PageSetupDlgW 1
 extern struct grimace_lazy_import __grimace_lazy_import_PageSetupDlgW;
 #define __grimace_lazy_PeekMessageA 1
@@ -418,6 +464,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_SetDIBColorTable;
 extern struct grimace_lazy_import __grimace_lazy_import_SetDIBitsToDevice;
 #define __grimace_lazy_SetDevicePower 1
 extern struct grimace_lazy_import __grimace_lazy_import_SetDevicePower;
+#define __grimace_lazy_SetErrorMode 1
+extern struct grimace_lazy_import __grimace_lazy_import_SetErrorMode;
 #define __grimace_lazy_SetFileAttributesA 1
 extern struct grimace_lazy_import __grimace_lazy_import_SetFileAttributesA;
 #define __grimace_lazy_SetFileSecurityW 1
@@ -438,6 +486,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_SetTextCharacterExtra;
 extern struct grimace_lazy_import __grimace_lazy_import_SetViewportExtEx;
 #define __grimace_lazy_SetWindowExtEx 1
 extern struct grimace_lazy_import __grimace_lazy_import_SetWindowExtEx;
+#define __grimace_lazy_SetWindowLongA 1
+extern struct grimace_lazy_import __grimace_lazy_import_SetWindowLongA;
 #define __grimace_lazy_SetWindowOrgEx 1
 extern struct grimace_lazy_import __grimace_lazy_import_SetWindowOrgEx;
 #define __grimace_lazy_SetWindowTextA 1
@@ -708,6 +758,8 @@ extern struct grimace_lazy_import __grimace_lazy_import_getservbyname;
 extern struct grimace_lazy_import __grimace_lazy_import_getservbyport;
 #define __grimace_lazy_lstrcpynA 1
 extern struct grimace_lazy_import __grimace_lazy_import_lstrcpynA;
+#define __grimace_lazy_lstrlenA 1
+extern struct grimace_lazy_import __grimace_lazy_import_lstrlenA;
 #define __grimace_lazy_mbstowcs_s 1
 extern struct grimace_lazy_import __grimace_lazy_import_mbstowcs_s;
 #define __grimace_lazy_memcpy_s 1

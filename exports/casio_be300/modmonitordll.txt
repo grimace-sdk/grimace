@@ -1,0 +1,10 @@
+CDM_Close
+CDM_Deinit
+CDM_IOControl
+CDM_Init
+CDM_Open
+CDM_PowerDown
+CDM_PowerUp
+CDM_Read
+CDM_Seek
+CDM_Write

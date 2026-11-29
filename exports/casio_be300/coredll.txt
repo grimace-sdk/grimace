@@ -1,0 +1,14 @@
++??_U@YAPAXI@Z
++??_V@YAXPAX@Z
++CeLogReSync
++CeResyncFilesys
++CeSetExtendedPdata
++CreateLocaleView
++GetFileVersionInfoSizeW
++GetFileVersionInfoW
++RasDevConfigDialogEditW
++RasGetDispPhoneNumW
++RasGetLinkStatistics
++RasGetProjectionInfoW
++SetOOMEvent
++VerQueryValueW

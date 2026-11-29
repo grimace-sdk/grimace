@@ -8,7 +8,7 @@ A CMake toolchain for Windows CE programs and DLLs. It uses clang and lld, then 
 | --- | --- | --- | --- |
 | MIPS CE 1.0, 2.0: Philips Velo, NEC MobilePro, Sharp Mobilon and other Handheld PCs | `mips` | `1`, `2` | `hpc` |
 | MIPS CE 2.01 to 2.12: Palm-size PCs (Philips Nino, Casio E-55, Compaq Aero 1520), IBM WorkPad z50, Casio cameras | `mips` | `2.01`, `2.11`, `2.12` | `palmsize`, `hpcpro`, `embedded` |
-| MIPS CE 3.0: Pocket PC 2000 (Casio Cassiopeia E-700), Handheld PC 2000 (NEC MobilePro 790) | `mips` | `3` | `pocketpc`, `hpc2000` |
+| MIPS CE 3.0: Pocket PC 2000 (Casio Cassiopeia E-700), Handheld PC 2000 (NEC MobilePro 790), Casio BE-300 | `mips` | `3` | `pocketpc`, `hpc2000`, `embedded` |
 | MIPS CE 4.2, 6.0: NEC Rockhopper | `mips` | `4.2`, `6` | `embedded` |
 | SH3 CE 1.0, 1.01, 2.0: HP 300LX to 620LX, Casio Cassiopeia and other Handheld PCs | `sh3` | `1`, `1.01`, `2` | `hpc` |
 | SH3 CE 2.11: HP Jornada 680 | `sh3` | `2.11` | `hpcpro` |

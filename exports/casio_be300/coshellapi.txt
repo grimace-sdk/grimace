@@ -1,0 +1,10 @@
+CoshCloseApp
+CoshEndAppCategory
+CoshExecute
+CoshGetCommandLine
+CoshGetExecutingWindow
+CoshGetHardIconDef
+CoshMainMenuExec
+CoshNotifyIconSys
+CoshSetHardIconDef
+CoshSetNopMode
